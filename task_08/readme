@@ -1,0 +1,81 @@
+# Task 07 – K-Means Clustering Analysis
+
+## 📌 Overview
+This project demonstrates **unsupervised machine learning** using **K-Means Clustering**.  
+We explore customer segmentation (e.g., Mall Customers dataset) or synthetic data, apply **Elbow method** and **Silhouette score** to choose the number of clusters, and visualize clusters in 2D space with **PCA**.
+
+The analysis provides both **numerical insights** (cluster centers, sizes, profiles) and **visual outputs** (Elbow plot, cluster scatter plot, silhouette plot).
+
+---
+
+## 📂 Dataset
+- **Option A**: `Mall_Customers.csv` (Kaggle dataset with Age, Gender, Annual Income, Spending Score).  
+- **Option B**: Synthetic dataset (`make_blobs`) for reproducibility if CSV not available.  
+- **Features Used**:  
+  - Age  
+  - Annual Income (k$)  
+  - Spending Score (1–100)  
+
+---
+
+## ⚙️ Steps Performed
+1. **Data Preparation**
+   - Load dataset (`Mall_Customers.csv` or synthetic blobs).  
+   - Select numeric features for clustering.  
+   - Scale features with `StandardScaler`.  
+
+2. **Exploratory Analysis**
+   - Summary statistics and distribution check.  
+   - PCA projection for 2D visualization.  
+
+3. **K-Means Clustering**
+   - Applied K-Means with different K values.  
+   - Used **Elbow method** (inertia) to identify optimal K.  
+   - Evaluated with **Silhouette Score**.  
+
+4. **Final Model**
+   - Chose best K based on Elbow + Silhouette.  
+   - Fitted final K-Means and assigned cluster labels.  
+   - Visualized clusters in PCA 2D space.  
+
+5. **Evaluation**
+   - Computed cluster sizes and centers.  
+   - Plotted silhouette plot to check separation.  
+   - Saved results and plots to `outputs/`.  
+
+---
+
+## 📊 Results
+- **Cluster Sizes**: Each group has distinct size and customer profiles.  
+- **Cluster Centers**: Show differences in spending behavior and income.  
+- **Elbow Plot**: Helped identify where inertia flattening starts.  
+- **Silhouette Scores**: Confirmed separation quality.  
+
+✅ Clusters can be interpreted as **customer segments** (e.g., high-income spenders, low-income savers, etc.).
+
+---
+
+## 🔑 Key Insights
+- **K-Means** requires choosing K in advance — Elbow + Silhouette are practical tools.  
+- Proper **scaling** is critical before clustering.  
+- PCA is useful for **visualizing high-dimensional data** in 2D.  
+- Silhouette closer to **1** indicates better separation; near **0** indicates overlap.  
+
+---
+
+## 🚀 How to Run
+```bash
+# Clone repository
+git clone <your_repo_link>
+cd task07_kmeans
+
+# Create environment
+python -m venv .venv
+source .venv/bin/activate   # Mac/Linux
+# .venv\Scripts\activate    # Windows
+
+# Install requirements
+pip install -r requirements.txt
+
+# Launch notebook
+jupyter lab task07_kmeans.ipynb
